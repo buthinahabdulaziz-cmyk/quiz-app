@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Quiz App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Start Form Section -->
+    <div id="start-screen" class="card">
+      <h1>Welcome to the Quiz</h1>
+      <form id="start-form" novalidate>
+        <div class="form-group">
+          <label for="player-name">Player Name:</label>
+          <input type="text" id="player-name" placeholder="Enter your name" required>
+          <span id="name-error" class="error-message"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="difficulty">Select Difficulty:</label>
+          <select id="difficulty">
+            <option value="easy">Easy (3 Questions)</option>
+            <option value="intermediate">Intermediate (6 Questions)</option>
+            <option value="hard">Hard (10 Questions)</option>
+          </select>
+        </div>
+
+        <button type="submit" id="start-btn" disabled>Start Quiz</button>
+      </form>
+
+      <!-- History & High Score Display -->
+      <div id="history-section" class="history-card">
+        <h3>High Score: <span id="high-score-val">0</span></h3>
+        <h4>Historical Results:</h4>
+        <ul id="history-list"></ul>
+      </div>
+    </div>
+
+    <!-- Quiz Section -->
+    <div id="quiz-screen" class="card hidden">
+      <div class="quiz-header">
+        <span id="player-display"></span>
+        <span id="question-tracker">Question 1</span>
+      </div>
+
+      <h2 id="question-text">Question goes here</h2>
+
+      <!-- Event Delegation Container -->
+      <div id="options-container" class="options-grid"></div>
+
+      <button id="next-btn" class="hidden">Next / Submit (Enter)</button>
+    </div>
+
+    <!-- Results Section -->
+    <div id="result-screen" class="card hidden">
+      <h2>Quiz Completed!</h2>
+      <p id="final-score"></p>
+      <button id="restart-btn">Play Again</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
